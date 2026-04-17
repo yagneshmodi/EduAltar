@@ -1,0 +1,12 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "🏗️ Running pre-commit checks on staged files..."
+
+if npx lint-staged; then
+  echo "✅ Pre-commit checks passed!"
+  echo "🚀 Committing now."
+else
+  echo "❌ Pre-commit checks failed. Fix issues and try again."
+  exit 1
+fi
